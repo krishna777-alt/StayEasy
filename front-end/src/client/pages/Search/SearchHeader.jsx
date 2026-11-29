@@ -1,14 +1,28 @@
 import { useState } from "react";
 
-function SearchHeader({ location, setLocation }) {
-  const [checkIn, setCheckIn] = useState("2026-09-10");
-  const [checkOut, setCheckOut] = useState("2026-09-15");
-  const [guests, setGuests] = useState("2 Guests, 1 Room");
+function SearchHeader({
+  initialLocation,
+  initialCheckIn,
+  initialCheckOut,
+  initialGuests,
+  onSearch,
+}) {
+  const [location, setLocation] = useState(initialLocation);
+  const [checkIn, setCheckIn] = useState(initialCheckIn);
+  const [checkOut, setCheckOut] = useState(initialCheckOut);
+  const [guests, setGuests] = useState(initialGuests);
 
+  const handleSubmit = (event) => {
+    event.preventDefault();
+    onSearch({ location, checkIn, checkOut, guests });
+  };
   return (
     <header className="sticky top-0 z-40 bg-zinc-950/90 backdrop-blur-md border-b border-zinc-800/80 px-4 py-4 sm:px-8">
       <div className="max-w-7xl mx-auto">
-        <form className="bg-zinc-900/90 border border-zinc-800 rounded-2xl p-3 shadow-xl grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 items-center">
+        <form
+          onSubmit={handleSubmit}
+          className="bg-zinc-900/90 border border-zinc-800 rounded-2xl p-3 shadow-xl grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 items-center"
+        >
           {/* Location */}
           <div className="px-2">
             <label className="block text-[10px] font-semibold uppercase tracking-wider text-amber-400/90">
@@ -73,7 +87,7 @@ function SearchHeader({ location, setLocation }) {
           {/* Submit / Update Button */}
           <div>
             <button
-              type="button"
+              type="submit"
               className="w-full py-2.5 px-4 rounded-xl text-xs font-bold bg-amber-400 text-zinc-950 hover:bg-amber-300 transition-all shadow-md shadow-amber-400/10 flex items-center justify-center gap-2"
             >
               <svg

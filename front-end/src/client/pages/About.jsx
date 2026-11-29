@@ -9,6 +9,7 @@ import {
   KeyRound,
 } from "lucide-react";
 import { useState, useEffect, useRef } from "react";
+import { Link } from "react-router-dom";
 
 const AboutHero = () => {
   return (
@@ -348,22 +349,15 @@ function SignatureCTA() {
             {/* Dual CTA Button Group */}
             <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-4">
               {/* Primary Glowing Gold CTA */}
-              <a
-                href="/rooms"
+              <Link
+                to="/hotels"
                 className="w-full sm:w-auto inline-flex items-center justify-center space-x-2 bg-amber-400 text-zinc-950 hover:bg-amber-300 font-semibold px-8 py-4 rounded-xl shadow-lg shadow-amber-400/20 transition-all duration-300 hover:scale-[1.02] active:scale-[0.98]"
               >
                 <span>Explore Luxury Suites</span>
                 <ArrowRight className="w-4 h-4" />
-              </a>
+              </Link>
 
               {/* Secondary Ghost Button for Member Registration */}
-              <a
-                href="/signup"
-                className="w-full sm:w-auto inline-flex items-center justify-center space-x-2 bg-zinc-950/80 hover:bg-zinc-900 text-zinc-200 border border-zinc-700/80 hover:border-amber-400/40 font-medium px-8 py-4 rounded-xl transition-all duration-300"
-              >
-                <KeyRound className="w-4 h-4 text-amber-400" />
-                <span>Join VIP Membership</span>
-              </a>
             </div>
 
             {/* Micro Discretion Note */}
