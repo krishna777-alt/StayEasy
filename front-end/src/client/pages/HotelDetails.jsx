@@ -81,8 +81,6 @@ function HotelDetailsPage() {
   // const [checkIn, setCheckIn] = useState("");
   // const [checkOut, setCheckOut] = useState("");
   // const [guests, setGuests] = useState(2);
-  const [selectedRoom, setSelectedRoom] = useState(null);
-
   useEffect(() => {
     const controller = new AbortController();
 
@@ -94,8 +92,6 @@ function HotelDetailsPage() {
       setHotelLoading(true);
       setRoomsLoading(true);
       setActiveImage(0);
-      setSelectedRoom(null);
-
       if (!hotelId) {
         setHotelError(
           "No hotel was selected. Choose a hotel to view its details.",
@@ -288,8 +284,6 @@ function HotelDetailsPage() {
           key={hotel.id}
           hotelId={hotel.id}
           rooms={displayRooms}
-          selectedRoom={selectedRoom}
-          setSelectedRoom={setSelectedRoom}
           formatPrice={formatPrice}
           isLoading={roomsLoading}
           error={roomsError}

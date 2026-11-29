@@ -39,11 +39,7 @@ const router = createBrowserRouter([
       { path: "contact", element: <ContactPage /> },
       {
         path: "search",
-        element: (
-          <ProtectedRoute>
-            <SearchResultsPage />
-          </ProtectedRoute>
-        ),
+        element: <SearchResultsPage />,
       },
       { path: "hotels", element: <Hotels /> },
       { path: "hotels/hotelDetails", element: <HotelDetailsPage /> },

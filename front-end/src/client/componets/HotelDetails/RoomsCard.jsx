@@ -8,8 +8,6 @@ const PAGE_SIZE = 3;
 
 function RoomsCard({
   rooms,
-  selectedRoom,
-  setSelectedRoom,
   formatPrice,
   isLoading,
   error,
@@ -62,11 +60,7 @@ function RoomsCard({
           {paginatedRooms.map((room) => (
             <div
               key={room.id}
-              className={`flex h-full flex-col overflow-hidden rounded-2xl border bg-[#111113] transition ${
-                selectedRoom === room.id
-                  ? "border-amber-400/70"
-                  : "border-white/10 hover:border-white/25"
-              }`}
+              className="flex h-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#111113] transition hover:border-white/25"
             >
               <div className="flex h-full flex-col">
                 <div className="h-44 overflow-hidden bg-zinc-900">
@@ -131,26 +125,12 @@ function RoomsCard({
                       </p>
                       <p className="text-[10px] text-zinc-500">Per night</p>
                     </div>
-                    <button
-                      type="button"
-                      disabled={room.status && room.status !== "available"}
-                      onClick={() =>
-                        setSelectedRoom(
-                          selectedRoom === room.id ? null : room.id,
-                        )
-                      }
-                      className={`rounded-full px-4 py-2.5 text-xs font-semibold transition disabled:cursor-not-allowed disabled:opacity-40 ${
-                        selectedRoom === room.id
-                          ? "bg-white/10 text-white"
-                          : "bg-amber-400 text-black hover:bg-amber-300"
-                      }`}
+                    <Link
+                      to={`/hotel/hotelDetails/rooms/roomDetails/${encodeURIComponent(room._id ?? room.id)}`}
+                      className="rounded-full bg-amber-400 px-4 py-2.5 text-xs font-semibold text-black transition hover:bg-amber-300"
                     >
-                      {room.status && room.status !== "available"
-                        ? "Unavailable"
-                        : selectedRoom === room.id
-                          ? "Room Selected"
-                          : "Select Room"}
-                    </button>
+                      View Room
+                    </Link>
                   </div>
                 </div>
               </div>
